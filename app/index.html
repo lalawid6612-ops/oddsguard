@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OddsGuard — Prediction-Market Risk &amp; Edge Dashboard for Solana</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>OddsGuard</h1>
+  <p class="tagline">Every prediction market, priced three ways — market, model, and pm-AMM curve — and flagged only when all three disagree in your favour. Everything else is <strong>SKIP</strong>.</p>
+  <div id="devnet" class="devnet">Solana devnet: connecting…</div>
+</header>
+
+<main>
+  <section>
+    <h2>Markets board</h2>
+    <p class="note">Market rows are <em>illustrative sample markets</em> (deterministic demo data, see <code>tools/generate-data.mjs</code>). The devnet panel above is live from the public Solana devnet RPC. Model rule, published: <code>model = clamp(baseRate(category) + 0.5 × clamp(7d drift, ±0.20))</code>. Verdict threshold: |edge| ≥ 3 pts, else SKIP. Risk weights: liquidity 35% · spread 25% · expiry 20% · volatility 20%.</p>
+    <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th>Market</th><th>YES price</th><th>Model</th><th>Edge</th><th>EV / $1</th>
+        <th>Kelly</th><th>Risk</th><th>Verdict</th><th>30d</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Paper position builder <span class="note">(no wallet, no capital — simulation only)</span></h2>
+    <label>Market <select id="pp-market"></select></label>
+    <label>Side <select id="pp-side"><option>YES</option><option>NO</option></select></label>
+    <label>Stake $ <input id="pp-stake" type="number" value="100" min="1"></label>
+    <div id="pp-out" class="card"></div>
+  </section>
+
+  <section>
+    <h2>pm-AMM price-impact simulator</h2>
+    <p class="note">Educational implementation of the pm-AMM construction (Moallemi &amp; Robinson): liquidity uniform in probit space. Compare the price path of a YES buy under pm-AMM vs LMSR. This is a simulator of the published mechanism — not a live integration with PREDICT's deployed program.</p>
+    <label>Start price <input id="amm-p0" type="range" min="5" max="95" value="50"> <span id="amm-p0-v">0.50</span></label>
+    <label>Liquidity L <input id="amm-l" type="range" min="1000" max="100000" step="1000" value="10000"> <span id="amm-l-v">10,000</span></label>
+    <label>Buy size (tokens) <input id="amm-x" type="range" min="0" max="20000" step="100" value="5000"> <span id="amm-x-v">5,000</span></label>
+    <canvas id="amm-chart" width="720" height="260"></canvas>
+    <div id="amm-out" class="card"></div>
+  </section>
+
+  <section>
+    <h2>How this maps to judging</h2>
+    <ul>
+      <li><strong>Real user &amp; problem:</strong> prediction-market traders on Solana have prices but no risk discipline — OddsGuard adds model-vs-market edge, transparent risk scores, and position sizing.</li>
+      <li><strong>Working end-to-end demo:</strong> this page — board, paper positions, pm-AMM simulator, live devnet status. Tests: <code>node --test test/model.test.js</code> (8 passing).</li>
+      <li><strong>Why Solana:</strong> outcome tokens and the pm-AMM live on Solana; the dashboard reads Solana devnet live and is built to plug into Solana prediction venues next.</li>
+      <li><strong>Execution quality:</strong> every number on this page is computed by the tested model in <code>src/model.js</code>; unknowns render as N/A, never faked as 0.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>OddsGuard — built for the Solana “Perps and Prediction Markets” hackathon (main track). MIT licensed. Not financial advice.</footer>
+
+<script src="../src/model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

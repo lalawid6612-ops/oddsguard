@@ -1,0 +1,21 @@
+:root { color-scheme: dark; }
+body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 1080px; padding: 24px; background: #0b0e14; color: #e6e9ef; }
+h1 { margin-bottom: 4px; }
+.tagline { color: #9fb0c3; max-width: 70ch; }
+.devnet { background: #12202b; border: 1px solid #1f4257; border-radius: 8px; padding: 8px 12px; font-family: ui-monospace, monospace; font-size: 13px; }
+section { margin-top: 32px; }
+.note { color: #8b98a9; font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border-bottom: 1px solid #22304a; padding: 6px 8px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.buy-yes { color: #4ade80; font-weight: 700; }
+.buy-no { color: #f87171; font-weight: 700; }
+.skip { color: #94a3b8; font-weight: 700; }
+.risk-high { color: #f87171; } .risk-med { color: #facc15; } .risk-low { color: #4ade80; }
+.card { background: #111826; border: 1px solid #22304a; border-radius: 8px; padding: 12px 16px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: 14px; white-space: pre-wrap; }
+label { display: inline-block; margin: 6px 14px 6px 0; font-size: 14px; }
+input, select { background: #111826; color: #e6e9ef; border: 1px solid #22304a; border-radius: 6px; padding: 4px 8px; }
+canvas { background: #0e1420; border: 1px solid #22304a; border-radius: 8px; max-width: 100%; }
+footer { margin-top: 40px; color: #64748b; font-size: 12px; }
+svg.spark { vertical-align: middle; }
